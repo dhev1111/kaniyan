@@ -26,7 +26,7 @@ export interface WebResearchServiceOptions extends WebResearchOptions {
 }
 
 async function defaultSearch(query: WebSearchQuery): Promise<WebSearchResult[]> {
-  console.warn("[WebResearch] No real search provider configured yet.");
+  console.warn("[WebResearch] No real search provider configured yet. Query:", query.query);
   return [];
 }
 
