@@ -1,5 +1,11 @@
 import { NextResponse } from "next/server";
 import { orchestrator } from "@/lib/control-plane";
+import { attachM10RuntimeObserver } from "@/lib/m10/runtime-observer";
+
+// Server-side read-only M10 observer: subscribes to run.completed/run.failed
+// for evaluation/classification notes only. It never mutates task, agent, or
+// run state and never triggers new work. Attach-once guarded.
+attachM10RuntimeObserver();
 
 export async function GET() {
   const tasks = orchestrator
